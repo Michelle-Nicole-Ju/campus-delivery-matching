@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.venv/
+.env
+.env.*
+.idea/
+.vscode/
+results/
+result.json
+benchmark_results.json
+*.log

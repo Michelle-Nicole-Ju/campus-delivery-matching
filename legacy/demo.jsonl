@@ -1,0 +1,9 @@
+{"seq":1,"t":0,"type":"rider","id":1,"x":0,"y":0,"capacity":1}
+{"seq":2,"t":1,"type":"rider","id":2,"x":1000,"y":0,"capacity":2}
+{"seq":3,"t":2,"type":"order","id":101,"x":100,"y":0,"customer_x":800,"customer_y":400,"deadline":600000}
+{"seq":4,"t":3,"type":"order","id":102,"x":200,"y":0,"customer_x":900,"customer_y":200,"deadline":600000}
+{"seq":5,"t":4,"type":"order","id":103,"x":5000,"y":0,"customer_x":5200,"customer_y":0,"deadline":600000}
+{"seq":6,"t":30,"type":"rider","id":2,"x":4800,"y":0}
+{"seq":7,"t":50,"type":"cancel","id":102}
+{"seq":8,"t":60,"type":"complete","id":101}
+{"seq":9,"t":100,"type":"tick"}

@@ -1,0 +1,390 @@
+{
+  "orders_per_second": 300,
+  "seconds": 60,
+  "rider_pool": 50000,
+  "online_riders": 10000,
+  "position_updates_per_second": 2000.0,
+  "orders": 18000,
+  "assigned": 18000,
+  "assignment_rate": 1.0,
+  "dispatch_p95_ms": 24.002,
+  "peak_due_event_backlog": 48,
+  "peak_sampled_pending": 0,
+  "final_orders": {
+    "cancelled": 18000
+  },
+  "samples": [
+    {
+      "wall_ms": 1003,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 300
+    },
+    {
+      "wall_ms": 2003,
+      "backlog": 8,
+      "pending": 0,
+      "assigned": 600
+    },
+    {
+      "wall_ms": 3004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 900
+    },
+    {
+      "wall_ms": 4004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 1200
+    },
+    {
+      "wall_ms": 5003,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 1500
+    },
+    {
+      "wall_ms": 6004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 1800
+    },
+    {
+      "wall_ms": 7002,
+      "backlog": 6,
+      "pending": 0,
+      "assigned": 2100
+    },
+    {
+      "wall_ms": 8002,
+      "backlog": 6,
+      "pending": 0,
+      "assigned": 2400
+    },
+    {
+      "wall_ms": 9004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 2700
+    },
+    {
+      "wall_ms": 10003,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 3000
+    },
+    {
+      "wall_ms": 11004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 3300
+    },
+    {
+      "wall_ms": 12005,
+      "backlog": 16,
+      "pending": 0,
+      "assigned": 3600
+    },
+    {
+      "wall_ms": 13002,
+      "backlog": 8,
+      "pending": 0,
+      "assigned": 3900
+    },
+    {
+      "wall_ms": 14004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 4200
+    },
+    {
+      "wall_ms": 15004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 4500
+    },
+    {
+      "wall_ms": 16005,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 4800
+    },
+    {
+      "wall_ms": 17003,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 5100
+    },
+    {
+      "wall_ms": 18003,
+      "backlog": 8,
+      "pending": 0,
+      "assigned": 5400
+    },
+    {
+      "wall_ms": 19003,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 5700
+    },
+    {
+      "wall_ms": 20004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 6000
+    },
+    {
+      "wall_ms": 21002,
+      "backlog": 8,
+      "pending": 0,
+      "assigned": 6300
+    },
+    {
+      "wall_ms": 22004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 6600
+    },
+    {
+      "wall_ms": 23004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 6900
+    },
+    {
+      "wall_ms": 24003,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 7200
+    },
+    {
+      "wall_ms": 25003,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 7500
+    },
+    {
+      "wall_ms": 26004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 7800
+    },
+    {
+      "wall_ms": 27004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 8100
+    },
+    {
+      "wall_ms": 28004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 8400
+    },
+    {
+      "wall_ms": 29004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 8700
+    },
+    {
+      "wall_ms": 30004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 9000
+    },
+    {
+      "wall_ms": 31004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 9300
+    },
+    {
+      "wall_ms": 32005,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 9600
+    },
+    {
+      "wall_ms": 33005,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 9900
+    },
+    {
+      "wall_ms": 34004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 10200
+    },
+    {
+      "wall_ms": 35004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 10500
+    },
+    {
+      "wall_ms": 36004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 10800
+    },
+    {
+      "wall_ms": 37005,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 11100
+    },
+    {
+      "wall_ms": 38004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 11400
+    },
+    {
+      "wall_ms": 39002,
+      "backlog": 8,
+      "pending": 0,
+      "assigned": 11700
+    },
+    {
+      "wall_ms": 40003,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 12000
+    },
+    {
+      "wall_ms": 41002,
+      "backlog": 8,
+      "pending": 0,
+      "assigned": 12300
+    },
+    {
+      "wall_ms": 42004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 12600
+    },
+    {
+      "wall_ms": 43004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 12900
+    },
+    {
+      "wall_ms": 44004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 13200
+    },
+    {
+      "wall_ms": 45004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 13500
+    },
+    {
+      "wall_ms": 46004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 13800
+    },
+    {
+      "wall_ms": 47004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 14100
+    },
+    {
+      "wall_ms": 48004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 14400
+    },
+    {
+      "wall_ms": 49004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 14700
+    },
+    {
+      "wall_ms": 50004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 15000
+    },
+    {
+      "wall_ms": 51004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 15300
+    },
+    {
+      "wall_ms": 52003,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 15600
+    },
+    {
+      "wall_ms": 53004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 15900
+    },
+    {
+      "wall_ms": 54004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 16200
+    },
+    {
+      "wall_ms": 55004,
+      "backlog": 14,
+      "pending": 0,
+      "assigned": 16500
+    },
+    {
+      "wall_ms": 56004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 16800
+    },
+    {
+      "wall_ms": 57004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 17100
+    },
+    {
+      "wall_ms": 58004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 17400
+    },
+    {
+      "wall_ms": 59004,
+      "backlog": 12,
+      "pending": 0,
+      "assigned": 17700
+    },
+    {
+      "wall_ms": 60004,
+      "backlog": 2,
+      "pending": 0,
+      "assigned": 18000
+    },
+    {
+      "wall_ms": 61001,
+      "backlog": 0,
+      "pending": 0,
+      "assigned": 18000
+    },
+    {
+      "wall_ms": 62004,
+      "backlog": 0,
+      "pending": 0,
+      "assigned": 18000
+    }
+  ]
+}

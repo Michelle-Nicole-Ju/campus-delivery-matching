@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>校园接力撮合仿真</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2ef;color:#18372e;font:15px system-ui;margin:0}main{max-width:1200px;margin:auto;padding:24px}header,section{border-radius:16px;padding:20px;margin-bottom:14px;background:white}header{background:#173d31;color:white}h1{margin:6px 0;font-size:clamp(24px,4vw,40px)}h2{font-size:18px;margin:0 0 10px}small{color:#4c6559}header small{color:#b9e2a7}button,select{font:inherit;border:1px solid #9eb6aa;background:white;color:inherit;border-radius:8px;padding:7px 10px}button{cursor:pointer}#play{background:#22694e;color:white}.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}input{width:100%;accent-color:#22694e}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.grid section{min-width:0}svg{background:#eef5e9;width:100%;border-radius:10px}table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #dfe9e1}.scroll{overflow:auto;max-height:280px}.active{background:#e4f1dd}li{margin:6px 0}#kpi{font-weight:700;margin:10px 0}@media(max-width:760px){main{padding:10px}.grid{grid-template-columns:1fr}}
+</style><main><header><small>工程学导论 · 校园配送实验</small><h1>校园接力撮合仿真</h1><p>从校门交接到楼栋取餐架：同一批订单，三种派单策略。</p></header>
+<section><div class="controls"><label>场景 <select id="scene"><option value="normal">常规配送</option><option value="arrival_burst">集中到站</option><option value="cook_delay">出餐延误</option></select></label><label>策略 <select id="mode"><option value="improved">路网与时限</option><option value="qualified_distance">准入＋距离负荷</option><option value="baseline">原距离负荷</option></select></label><label>速度 <select id="speed"><option>15</option><option selected>30</option><option>60</option></select>×</label><button id="play">播放</button><button id="next">下一事件</button><button id="reset">重置</button></div><p><label for="time">仿真时间 <b id="clock"></b></label></p><input id="time" type="range" min="0" step="1"><div id="kpi"></div></section>
+<div class="grid"><section><h2>校园示意路网</h2><svg id="map" viewBox="0 0 740 300" role="img" aria-label="合成校园路网和骑手最近确认位置"></svg><small>绿色节点：站点、通道和楼栋；蓝色编号：骑手最近确认的位置。圆点随取餐、放餐事件更新，不代表 GPS 轨迹。</small></section><section><h2>最近事件</h2><ol id="feed"></ol><p id="detail"></p></section>
+<section><h2>订单状态</h2><div class="scroll"><table><thead><tr><th>订单</th><th>中转站 → 目的地</th><th>状态</th></tr></thead><tbody id="orders"></tbody></table></div></section><section><h2>三种策略 · 同场景终局</h2><div class="scroll"><table><thead><tr><th>策略</th><th>准时完成</th><th>未服务</th><th>距离</th></tr></thead><tbody id="compare"></tbody></table></div><p><small>准时完成率以非取消订单为分母。距离为已完成行程段累计。地图和订单均为合成数据。</small></p></section></div></main>
+<script id="payload" type="application/json">__DATA__</script><script>
+document.querySelector('.grid').insertAdjacentHTML('beforebegin', '<section><h2>逐单看撮合 · 三种策略并排</h2><div class="controls"><button id="prevOrder">上一单</button><label>查看订单 <select id="focusOrder"></select></label><button id="nextOrder">下一单</button><button id="orderStart">跳到下单</button><button id="orderEvent">下一条该单事件</button></div><p id="orderContext"></p><div style="overflow:auto"><table><thead><tr><th>策略</th><th>当前进度</th><th>已记录的派单结果</th><th>订单事件（截至播放时刻）</th></tr></thead><tbody id="orderCompare"></tbody></table></div><p><small>三列对比使用同一订单、同一仿真时刻；每种策略独立运行。事件顺序来自 Python 日志。</small></p></section>');
+const $=id=>document.getElementById(id), data=JSON.parse($('payload').textContent);
+const names={baseline:'原距离负荷',qualified_distance:'准入＋距离负荷',improved:'路网与时限'};
+const label={created:'下单',food_ready:'出餐',external_arrival:'到站分拣',handover_confirmed:'交接完成·待派',assigned:'已派单',pickup:'校内骑手取餐',drop:'送至楼栋',expired:'已过期',execution_blocked:'执行受阻',cancelled:'已取消',rider_online:'骑手状态变化'};
+let t=0,timer=null,selected=null;
+const fmt=t=>Math.floor(t/60000)+':'+String(Math.floor(t/1000)%60).padStart(2,'0');
+const esc=v=>String(v).replace(/[&<>"]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[k]));
+const scene=()=>data[$('scene').value], run=()=>scene()[1][$('mode').value];
+function inspect(c,runs){
+ const picker=$('focusOrder');
+ if(picker.options.length!==c.orders.length)picker.innerHTML=c.orders.map(o=>'<option value="'+o.id+'">#'+o.id+'</option>').join('');
+ const o=c.orders.find(o=>o.id===selected)||c.orders[0]; if(!o)return;
+ picker.value=o.id;
+ $('orderContext').textContent='订单 #'+o.id+' · '+c.nodes[o.station].label+' → '+c.nodes[o.destination].label+' · 下单 '+fmt(o.created_ms)+' · 承诺 '+fmt(o.deadline_ms);
+ $('orderCompare').innerHTML=Object.entries(runs).map(([m,r])=>{
+  const events=r.events.filter(e=>e.order===o.id&&e.t<=t),last=events.at(-1);
+  const assignment=events.find(e=>e.type==='assigned'||e.type==='execution_blocked');
+  const outcome=assignment?(assignment.type==='assigned'?'骑手 '+assignment.rider+' · '+fmt(assignment.t):'候选骑手 '+assignment.rider+' · 执行受阻（'+esc(assignment.reason||'原因未记录')+'）'):'尚未分配';
+  const status=last?.type==='drop'?(last.t<=o.deadline_ms?'准时送达':'超时送达'):last?(label[last.type]||last.type):'尚未下单';
+  return '<tr><th>'+names[m]+'</th><td>'+esc(status)+'</td><td>'+outcome+'</td><td>'+ (events.map(e=>fmt(e.t)+' '+esc(label[e.type]||e.type)).join(' → ')||'—')+'</td></tr>';
+ }).join('');
+}
+function draw(){
+ const [c,runs]=scene(), r=run(), ev=r.events.filter(e=>e.t<=t), state={}, pos=Object.fromEntries(c.riders.map(x=>[x.id,x.node]));
+ inspect(c,runs);
+ for(const e of ev){if(e.order!=null&&label[e.type])state[e.order]=e;if(e.node&&e.rider!=null)pos[e.rider]=e.node}
+ const os=r.orders.filter(o=>state[o.id]), done=os.filter(o=>state[o.id].type==='drop');
+ $('time').value=t;$('clock').textContent=fmt(t);
+ $('kpi').textContent='已下单 '+os.length+'　｜　站内待派 '+os.filter(o=>state[o.id].type==='handover_confirmed').length+'　｜　已送达 '+done.length+'　｜　准时 '+done.filter(o=>state[o.id].t<=o.deadline_ms).length;
+ const xy=id=>[55+c.nodes[id].x*.69,150-c.nodes[id].y*.85];
+ let svg=c.edges.map(e=>{const [x,y]=xy(e.a),[a,b]=xy(e.b);return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="#a6bbaa" stroke-width="6"/>'}).join('');
+ for(const [id,n] of Object.entries(c.nodes)){if(n.campus!=='A')continue;const [x,y]=xy(id),gate=id.startsWith('G');svg+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="#285e46"/><text x="'+x+'" y="'+(gate?y-13:y+25)+'" text-anchor="middle" font-size="13" fill="#254638">'+esc(n.label)+'</text>'}
+ const groups={};for(const [id,node] of Object.entries(pos))(groups[node]??=[]).push(id);
+ for(const [node,ids] of Object.entries(groups)){const [x,y]=xy(node);ids.forEach((id,i)=>{const a=x+(i%4-1.5)*16,b=y-31-Math.floor(i/4)*17;svg+='<circle cx="'+a+'" cy="'+b+'" r="7" fill="#284f7b"/><text x="'+a+'" y="'+(b+3)+'" text-anchor="middle" fill="white" font-size="9">'+id+'</text>'})}
+ $('map').innerHTML=svg;
+ $('feed').innerHTML=ev.slice(-6).reverse().map(e=>'<li>'+fmt(e.t)+' · '+(e.order!=null?'#'+e.order+' · ':'')+esc(label[e.type]||e.type)+(e.rider!=null?' · 骑手 '+e.rider:'')+'</li>').join('')||'<li>等待第一笔订单</li>';
+ $('orders').innerHTML=os.map(o=>'<tr><td><button data-id="'+o.id+'">#'+o.id+'</button></td><td>'+esc(c.nodes[o.station].label)+' → '+esc(c.nodes[o.destination].label)+'</td><td>'+label[state[o.id].type]+'</td></tr>').join('');
+ const o=os.find(x=>x.id===selected);$('detail').textContent=o?'订单 #'+o.id+' · 承诺 '+fmt(o.deadline_ms)+' · '+label[state[o.id].type]+(state[o.id].rider!=null?' · 骑手 '+state[o.id].rider:''):'点选订单编号查看详情。';
+ $('compare').innerHTML=Object.entries(runs).map(([m,{summary:s}])=>'<tr class="'+(m===$('mode').value?'active':'')+'"><td>'+names[m]+'</td><td>'+(100*s.ontime_completion_rate).toFixed(1)+'%</td><td>'+s.unserved+'</td><td>'+(s.total_distance_m/1000).toFixed(1)+' km</td></tr>').join('');
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function init(){pause();t=0;selected=null;$('time').max=Math.max(...Object.values(scene()[1]).flatMap(r=>r.events.map(e=>e.t)));draw()}
+$('scene').onchange=init;$('mode').onchange=draw;$('reset').onclick=init;
+$('time').oninput=e=>{t=+e.target.value;draw()};
+$('next').onclick=()=>{pause();t=run().events.find(e=>e.t>t)?.t??t;draw()};
+$('play').onclick=()=>{if(timer){pause();return}if(t>=+$('time').max)t=0;$('play').textContent='暂停';timer=setInterval(()=>{t=Math.min(+$('time').max,t+100*+$('speed').value);draw();if(t>=+$('time').max)pause()},100)};
+$('orders').onclick=e=>{const b=e.target.closest('[data-id]');if(b){pause();selected=+b.dataset.id;draw();$('orders').querySelector('[data-id="'+selected+'"]').focus()}};
+function choose(delta){
+ pause();const orders=scene()[0].orders;
+ const i=Math.max(0,orders.findIndex(o=>o.id===Number($('focusOrder').value)));
+ const o=orders[Math.max(0,Math.min(orders.length-1,i+delta))];
+ selected=o.id;t=o.created_ms;draw();
+}
+$('focusOrder').onchange=()=>choose(0);
+$('prevOrder').onclick=()=>choose(-1);
+$('nextOrder').onclick=()=>choose(1);
+$('orderStart').onclick=()=>choose(0);
+$('orderEvent').onclick=()=>{
+ pause();const id=Number($('focusOrder').value);selected=id;
+ const times=Object.values(scene()[1]).flatMap(r=>r.events.filter(e=>e.order===id&&e.t>t).map(e=>e.t));
+ if(times.length)t=Math.min(...times);draw();
+};
+init();
+</script></html>

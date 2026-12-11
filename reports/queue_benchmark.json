@@ -1,0 +1,110 @@
+[
+  {
+    "scene": "normal",
+    "orders": 10000,
+    "before_s": 13.9363,
+    "after_s": 11.7909,
+    "identical": true,
+    "summary": {
+      "total_orders": 10000,
+      "cancelled": 0,
+      "non_cancelled_orders": 10000,
+      "statuses": {
+        "delivered": 4044,
+        "expired": 5956
+      },
+      "assigned": 4044,
+      "delivered": 4044,
+      "ontime": 4044,
+      "completion_rate": 0.4044,
+      "ontime_completion_rate": 0.4044,
+      "late_delivered": 0,
+      "unserved": 5956,
+      "invalid_proposals": 0,
+      "total_delivery_p95_ms": 658117,
+      "campus_delivery_p95_ms": 475463,
+      "assigned_wait_p95_ms": 8715,
+      "station_sort_queue_p95_ms": 10889,
+      "station_dwell_p95_ms": 309315,
+      "station_queue_peak": 4,
+      "total_distance_m": 2082000.0,
+      "metres_per_delivered": 514.837,
+      "ready_orders": 10000,
+      "no_candidate_reasons": {
+        "campus_or_permit,deadline_infeasible": 5956
+      }
+    }
+  },
+  {
+    "scene": "peak",
+    "orders": 1000,
+    "before_s": 2.9185,
+    "after_s": 2.9102,
+    "identical": true,
+    "summary": {
+      "total_orders": 1000,
+      "cancelled": 0,
+      "non_cancelled_orders": 1000,
+      "statuses": {
+        "delivered": 387,
+        "expired": 613
+      },
+      "assigned": 387,
+      "delivered": 387,
+      "ontime": 387,
+      "completion_rate": 0.387,
+      "ontime_completion_rate": 0.387,
+      "late_delivered": 0,
+      "unserved": 613,
+      "invalid_proposals": 0,
+      "total_delivery_p95_ms": 658726,
+      "campus_delivery_p95_ms": 487941,
+      "assigned_wait_p95_ms": 38462,
+      "station_sort_queue_p95_ms": 27402,
+      "station_dwell_p95_ms": 326124,
+      "station_queue_peak": 4,
+      "total_distance_m": 175900.0,
+      "metres_per_delivered": 454.522,
+      "ready_orders": 1000,
+      "no_candidate_reasons": {
+        "campus_or_permit,deadline_infeasible": 613
+      }
+    }
+  },
+  {
+    "scene": "peak",
+    "orders": 5000,
+    "before_s": 15.9721,
+    "after_s": 15.442,
+    "identical": true,
+    "summary": {
+      "total_orders": 5000,
+      "cancelled": 0,
+      "non_cancelled_orders": 5000,
+      "statuses": {
+        "delivered": 1952,
+        "expired": 3048
+      },
+      "assigned": 1952,
+      "delivered": 1952,
+      "ontime": 1952,
+      "completion_rate": 0.3904,
+      "ontime_completion_rate": 0.3904,
+      "late_delivered": 0,
+      "unserved": 3048,
+      "invalid_proposals": 0,
+      "total_delivery_p95_ms": 658605,
+      "campus_delivery_p95_ms": 487359,
+      "assigned_wait_p95_ms": 41385,
+      "station_sort_queue_p95_ms": 30390,
+      "station_dwell_p95_ms": 324426,
+      "station_queue_peak": 7,
+      "total_distance_m": 860800.0,
+      "metres_per_delivered": 440.984,
+      "ready_orders": 5000,
+      "no_candidate_reasons": {
+        "campus_or_permit,deadline_infeasible": 3048
+      }
+    }
+  }
+]

@@ -1,0 +1,607 @@
+{
+  "name": "synthetic_normal_seed_42",
+  "notice": "合成教学路网和规则，不代表上海交通大学实际地图、准入政策或运营效果。",
+  "seed": 42,
+  "nodes": {
+    "S_E": {
+      "x": 0,
+      "y": 0,
+      "campus": "A",
+      "label": "东中转站"
+    },
+    "G_E": {
+      "x": 100,
+      "y": 0,
+      "campus": "A",
+      "label": "东通道"
+    },
+    "J": {
+      "x": 400,
+      "y": 0,
+      "campus": "A",
+      "label": "路口"
+    },
+    "D1": {
+      "x": 600,
+      "y": 0,
+      "campus": "A",
+      "label": "一号楼取餐架"
+    },
+    "D2": {
+      "x": 600,
+      "y": 100,
+      "campus": "A",
+      "label": "二号楼取餐架"
+    },
+    "D3": {
+      "x": 600,
+      "y": -100,
+      "campus": "A",
+      "label": "三号楼取餐架"
+    },
+    "S_W": {
+      "x": 900,
+      "y": 0,
+      "campus": "A",
+      "label": "西中转站"
+    },
+    "G_W": {
+      "x": 800,
+      "y": 0,
+      "campus": "A",
+      "label": "西通道"
+    },
+    "B1": {
+      "x": 50,
+      "y": 50,
+      "campus": "B",
+      "label": "另一校区（不连通）"
+    }
+  },
+  "edges": [
+    {
+      "a": "S_E",
+      "b": "G_E",
+      "metres": 100,
+      "gate": "east",
+      "delay_ms": 10000
+    },
+    {
+      "a": "G_E",
+      "b": "J",
+      "metres": 300
+    },
+    {
+      "a": "J",
+      "b": "D1",
+      "metres": 200
+    },
+    {
+      "a": "J",
+      "b": "D2",
+      "metres": 850,
+      "speed_limit_mps": 2
+    },
+    {
+      "a": "J",
+      "b": "D3",
+      "metres": 300,
+      "speed_limit_mps": 2
+    },
+    {
+      "a": "D1",
+      "b": "G_W",
+      "metres": 200
+    },
+    {
+      "a": "G_W",
+      "b": "S_W",
+      "metres": 100,
+      "gate": "west",
+      "delay_ms": 10000
+    }
+  ],
+  "stations": {
+    "S_E": {
+      "servers": 1,
+      "sort_ms": 12000
+    },
+    "S_W": {
+      "servers": 1,
+      "sort_ms": 12000
+    }
+  },
+  "riders": [
+    {
+      "id": 1,
+      "node": "S_E",
+      "capacity": 3,
+      "speed_mps": 4,
+      "campuses": [
+        "A"
+      ],
+      "gates": [
+        "east",
+        "west"
+      ],
+      "vehicle": "bike"
+    },
+    {
+      "id": 2,
+      "node": "S_W",
+      "capacity": 3,
+      "speed_mps": 4,
+      "campuses": [
+        "A"
+      ],
+      "gates": [
+        "east",
+        "west"
+      ],
+      "vehicle": "bike"
+    },
+    {
+      "id": 3,
+      "node": "S_E",
+      "capacity": 3,
+      "speed_mps": 4,
+      "campuses": [
+        "A"
+      ],
+      "gates": [
+        "east",
+        "west"
+      ],
+      "vehicle": "bike"
+    },
+    {
+      "id": 4,
+      "node": "S_W",
+      "capacity": 3,
+      "speed_mps": 4,
+      "campuses": [
+        "A"
+      ],
+      "gates": [
+        "east",
+        "west"
+      ],
+      "vehicle": "bike"
+    },
+    {
+      "id": 5,
+      "node": "S_E",
+      "capacity": 3,
+      "speed_mps": 4,
+      "campuses": [
+        "A"
+      ],
+      "gates": [
+        "east",
+        "west"
+      ],
+      "vehicle": "bike"
+    },
+    {
+      "id": 6,
+      "node": "S_W",
+      "capacity": 3,
+      "speed_mps": 4,
+      "campuses": [
+        "A"
+      ],
+      "gates": [
+        "east",
+        "west"
+      ],
+      "vehicle": "bike"
+    },
+    {
+      "id": 7,
+      "node": "S_E",
+      "capacity": 3,
+      "speed_mps": 4,
+      "campuses": [
+        "A"
+      ],
+      "gates": [
+        "east",
+        "west"
+      ],
+      "vehicle": "bike"
+    },
+    {
+      "id": 8,
+      "node": "S_W",
+      "capacity": 3,
+      "speed_mps": 4,
+      "campuses": [
+        "A"
+      ],
+      "gates": [
+        "east",
+        "west"
+      ],
+      "vehicle": "bike"
+    },
+    {
+      "id": 0,
+      "node": "S_E",
+      "capacity": 3,
+      "speed_mps": 4,
+      "campuses": [
+        "B"
+      ],
+      "gates": [],
+      "vehicle": "bike"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "station": "S_W",
+      "destination": "D1",
+      "created_ms": 654,
+      "cook_ms": 74592,
+      "external_ms": 61639,
+      "deadline_ms": 660654
+    },
+    {
+      "id": 2,
+      "station": "S_E",
+      "destination": "D3",
+      "created_ms": 20228,
+      "cook_ms": 78289,
+      "external_ms": 108265,
+      "deadline_ms": 680228
+    },
+    {
+      "id": 3,
+      "station": "S_E",
+      "destination": "D3",
+      "created_ms": 40758,
+      "cook_ms": 176939,
+      "external_ms": 95741,
+      "deadline_ms": 700758
+    },
+    {
+      "id": 4,
+      "station": "S_E",
+      "destination": "D1",
+      "created_ms": 60432,
+      "cook_ms": 64165,
+      "external_ms": 61952,
+      "deadline_ms": 720432
+    },
+    {
+      "id": 5,
+      "station": "S_E",
+      "destination": "D3",
+      "created_ms": 80238,
+      "cook_ms": 126237,
+      "external_ms": 99453,
+      "deadline_ms": 740238
+    },
+    {
+      "id": 6,
+      "station": "S_W",
+      "destination": "D1",
+      "created_ms": 100203,
+      "cook_ms": 153850,
+      "external_ms": 102590,
+      "deadline_ms": 760203
+    },
+    {
+      "id": 7,
+      "station": "S_E",
+      "destination": "D1",
+      "created_ms": 120459,
+      "cook_ms": 137236,
+      "external_ms": 78231,
+      "deadline_ms": 780459
+    },
+    {
+      "id": 8,
+      "station": "S_W",
+      "destination": "D1",
+      "created_ms": 140714,
+      "cook_ms": 115392,
+      "external_ms": 82298,
+      "deadline_ms": 800714
+    },
+    {
+      "id": 9,
+      "station": "S_E",
+      "destination": "D1",
+      "created_ms": 160220,
+      "cook_ms": 160072,
+      "external_ms": 82059,
+      "deadline_ms": 820220
+    },
+    {
+      "id": 10,
+      "station": "S_W",
+      "destination": "D3",
+      "created_ms": 180389,
+      "cook_ms": 72676,
+      "external_ms": 83526,
+      "deadline_ms": 840389
+    },
+    {
+      "id": 11,
+      "station": "S_W",
+      "destination": "D3",
+      "created_ms": 200270,
+      "cook_ms": 165791,
+      "external_ms": 62847,
+      "deadline_ms": 860270
+    },
+    {
+      "id": 12,
+      "station": "S_W",
+      "destination": "D3",
+      "created_ms": 220127,
+      "cook_ms": 109615,
+      "external_ms": 65164,
+      "deadline_ms": 880127
+    },
+    {
+      "id": 13,
+      "station": "S_W",
+      "destination": "D3",
+      "created_ms": 240633,
+      "cook_ms": 176057,
+      "external_ms": 116472,
+      "deadline_ms": 900633
+    },
+    {
+      "id": 14,
+      "station": "S_E",
+      "destination": "D3",
+      "created_ms": 260196,
+      "cook_ms": 152349,
+      "external_ms": 64558,
+      "deadline_ms": 920196
+    },
+    {
+      "id": 15,
+      "station": "S_E",
+      "destination": "D1",
+      "created_ms": 280233,
+      "cook_ms": 161327,
+      "external_ms": 78965,
+      "deadline_ms": 940233
+    },
+    {
+      "id": 16,
+      "station": "S_W",
+      "destination": "D2",
+      "created_ms": 300887,
+      "cook_ms": 73238,
+      "external_ms": 84911,
+      "deadline_ms": 960887
+    },
+    {
+      "id": 17,
+      "station": "S_E",
+      "destination": "D2",
+      "created_ms": 320650,
+      "cook_ms": 169328,
+      "external_ms": 83909,
+      "deadline_ms": 980650
+    },
+    {
+      "id": 18,
+      "station": "S_W",
+      "destination": "D3",
+      "created_ms": 340363,
+      "cook_ms": 87460,
+      "external_ms": 103920,
+      "deadline_ms": 1000363
+    },
+    {
+      "id": 19,
+      "station": "S_E",
+      "destination": "D3",
+      "created_ms": 360959,
+      "cook_ms": 149593,
+      "external_ms": 102469,
+      "deadline_ms": 1020959
+    },
+    {
+      "id": 20,
+      "station": "S_E",
+      "destination": "D1",
+      "created_ms": 380650,
+      "cook_ms": 82431,
+      "external_ms": 95005,
+      "deadline_ms": 1040650
+    },
+    {
+      "id": 21,
+      "station": "S_E",
+      "destination": "D3",
+      "created_ms": 400473,
+      "cook_ms": 109735,
+      "external_ms": 77691,
+      "deadline_ms": 1060473
+    },
+    {
+      "id": 22,
+      "station": "S_E",
+      "destination": "D1",
+      "created_ms": 420332,
+      "cook_ms": 170474,
+      "external_ms": 110352,
+      "deadline_ms": 1080332
+    },
+    {
+      "id": 23,
+      "station": "S_W",
+      "destination": "D2",
+      "created_ms": 440841,
+      "cook_ms": 64207,
+      "external_ms": 112759,
+      "deadline_ms": 1100841
+    },
+    {
+      "id": 24,
+      "station": "S_W",
+      "destination": "D1",
+      "created_ms": 460274,
+      "cook_ms": 68675,
+      "external_ms": 73826,
+      "deadline_ms": 1120274
+    },
+    {
+      "id": 25,
+      "station": "S_W",
+      "destination": "D1",
+      "created_ms": 480671,
+      "cook_ms": 125435,
+      "external_ms": 85928,
+      "deadline_ms": 1140671
+    },
+    {
+      "id": 26,
+      "station": "S_W",
+      "destination": "D3",
+      "created_ms": 500271,
+      "cook_ms": 78301,
+      "external_ms": 76162,
+      "deadline_ms": 1160271
+    },
+    {
+      "id": 27,
+      "station": "S_W",
+      "destination": "D2",
+      "created_ms": 520598,
+      "cook_ms": 116155,
+      "external_ms": 118839,
+      "deadline_ms": 1180598
+    },
+    {
+      "id": 28,
+      "station": "S_W",
+      "destination": "D1",
+      "created_ms": 540224,
+      "cook_ms": 78131,
+      "external_ms": 93392,
+      "deadline_ms": 1200224
+    },
+    {
+      "id": 29,
+      "station": "S_E",
+      "destination": "D1",
+      "created_ms": 560773,
+      "cook_ms": 66175,
+      "external_ms": 116433,
+      "deadline_ms": 1220773
+    },
+    {
+      "id": 30,
+      "station": "S_W",
+      "destination": "D3",
+      "created_ms": 580642,
+      "cook_ms": 80969,
+      "external_ms": 111909,
+      "deadline_ms": 1240642
+    },
+    {
+      "id": 31,
+      "station": "S_W",
+      "destination": "D3",
+      "created_ms": 600065,
+      "cook_ms": 110432,
+      "external_ms": 85009,
+      "deadline_ms": 1260065
+    },
+    {
+      "id": 32,
+      "station": "S_E",
+      "destination": "D3",
+      "created_ms": 620257,
+      "cook_ms": 132512,
+      "external_ms": 116412,
+      "deadline_ms": 1280257
+    },
+    {
+      "id": 33,
+      "station": "S_W",
+      "destination": "D3",
+      "created_ms": 640738,
+      "cook_ms": 75014,
+      "external_ms": 104676,
+      "deadline_ms": 1300738
+    },
+    {
+      "id": 34,
+      "station": "S_W",
+      "destination": "D1",
+      "created_ms": 660348,
+      "cook_ms": 74621,
+      "external_ms": 79234,
+      "deadline_ms": 1320348
+    },
+    {
+      "id": 35,
+      "station": "S_W",
+      "destination": "D3",
+      "created_ms": 680464,
+      "cook_ms": 60425,
+      "external_ms": 107323,
+      "deadline_ms": 1340464
+    },
+    {
+      "id": 36,
+      "station": "S_E",
+      "destination": "D3",
+      "created_ms": 700780,
+      "cook_ms": 83416,
+      "external_ms": 93271,
+      "deadline_ms": 1360780
+    },
+    {
+      "id": 37,
+      "station": "S_E",
+      "destination": "D1",
+      "created_ms": 720305,
+      "cook_ms": 170319,
+      "external_ms": 101874,
+      "deadline_ms": 1380305
+    },
+    {
+      "id": 38,
+      "station": "S_E",
+      "destination": "D3",
+      "created_ms": 740382,
+      "cook_ms": 159943,
+      "external_ms": 70587,
+      "deadline_ms": 1400382
+    },
+    {
+      "id": 39,
+      "station": "S_E",
+      "destination": "D2",
+      "created_ms": 760331,
+      "cook_ms": 124042,
+      "external_ms": 61276,
+      "deadline_ms": 1420331
+    },
+    {
+      "id": 40,
+      "station": "S_W",
+      "destination": "D1",
+      "created_ms": 780899,
+      "cook_ms": 169008,
+      "external_ms": 112872,
+      "deadline_ms": 1440899
+    }
+  ],
+  "batch_ms": 1000,
+  "radius_m": 1500,
+  "cell_size_m": 500,
+  "load_penalty_m": 500,
+  "pickup_service_ms": 5000,
+  "drop_service_ms": 8000
+}
