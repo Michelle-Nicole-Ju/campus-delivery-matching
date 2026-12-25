@@ -320,6 +320,9 @@ class RelaySimulation:
         r.generation += 1
         self.push(r.next_at, 3, 'stop', (r.id, r.generation))
 
+    def decision(self, oid, candidates, reasons):
+        """Optional observer for per-order explanations before selection."""
+
     def dispatch(self):
         self.stats['dispatches'] += 1
         for oid in sorted(self.pending, key=lambda i: (self.orders[i]['deadline_ms'], self.orders[i]['created_ms'], i)):
@@ -344,6 +347,7 @@ class RelaySimulation:
                     else:
                         score = plan[0][0] if self.mode == 'improved' else dist + self.config.get('load_penalty_m', 500) * len(r.orders)
                         candidates.append((score, rid, plan))
+            self.decision(oid, candidates, reasons)
             if not candidates:
                 o['last_no_candidate_reason'] = ','.join(sorted(reasons)) if reasons else 'radius_online_or_capacity'
                 continue

@@ -1,0 +1,51 @@
+#incidentPanel{margin:8px 0 4px;padding:18px 21px;box-shadow:0 3px 10px #204e3910}
+#incidentPanel:has(#liveDesk[hidden]){padding:12px 16px;box-shadow:none}
+#incidentPanel [hidden]{display:none}
+#incidentPanel h2{font-size:21px;margin:0;display:flex;align-items:center;gap:10px}
+#incidentPanel select,#incidentPanel button{font-size:14px;padding:7px 12px;line-height:1.5}
+#incidentPanel button:not(:disabled):hover{border-color:#0d634b}
+#incidentPanel button.primary:not(:disabled):hover{background:#084e3d}
+.pulse{width:11px;height:11px;border-radius:50%;background:#168264;box-shadow:0 0 0 4px #ddf3e8}
+.deskHeader{gap:8px}
+.presets,.traceActions,.scores,#confirmRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.presets{margin:14px 0 10px}
+#incidentPanel .presets button{background:#f3f7f3;color:#225547;padding:5px 10px;border-color:#dfebe1;font-size:13px;font-variant-numeric:tabular-nums}
+#faultForm{display:flex;gap:8px}
+#message{flex:1;min-width:0;padding:11px 14px;border:1px solid #b1c4b7;border-radius:8px;font:inherit;color:inherit}
+#message:focus-visible{outline:2px solid #12845f}
+#message:disabled{background:#f5f6f3;color:#456157;opacity:1}
+#incidentPanel #parse{font-size:16px;padding-inline:20px}
+#privacy{font-size:13px;margin-top:7px}
+#notice:not(:empty){margin-top:12px;color:#0a5c46;font-weight:600}
+#notice.warning{color:#9a4516}
+#confirmRow,.traceActions{margin-top:12px}
+#trace{margin-top:16px;border-top:1px solid #dce5dd;padding-top:16px}
+#origin{font-size:13px;color:#446d61}
+#steps{counter-reset:phase;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:15px 0}
+#steps li{background:#edf0eb;color:#58685f;padding:8px;border-radius:6px;text-align:center;font-size:14px}
+#steps li::before{counter-increment:phase;content:'0' counter(phase);margin-right:7px;font-weight:600}
+#steps li.current{background:#115842;color:white}
+#steps li.past{background:#d5ede2;color:#14543c}
+.decision,.held{padding:12px 16px;margin:10px 0;background:#f3f8f4;border-radius:9px;line-height:1.65}
+.decision b{font-size:18px}
+.decision p{margin-top:3px;font-size:15px}
+.scores{margin:9px 0}
+.scores span{background:white;border:1px solid #d5e5d9;padding:3px 10px;border-radius:6px;font-size:14px;font-variant-numeric:tabular-nums}
+.scores .winner{color:white;background:#0d634b;border-color:#0d634b;font-weight:600}
+.held,.stopped span{color:#8c4115;font-weight:600}
+.held{background:#fff1d9}
+#incidentPanel #undoFault{margin-left:auto}
+@media(max-width:650px){
+  #incidentPanel{padding:14px}
+  .presets small{display:none}
+  #incidentPanel .presets button{flex:1 0 46%;padding:6px 3px}
+  #faultForm{flex-direction:column}
+  #steps li{font-size:12px;padding:6px 0}
+  #steps li::before{display:block;margin:0}
+  .decision{padding:10px}
+  .decision b{font-size:16px}
+  #incidentPanel #undoFault{margin:0}
+  .traceActions{gap:6px}
+  #incidentPanel .traceActions button{padding:6px 8px}
+  .deskHeader{align-items:flex-start}
+}

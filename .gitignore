@@ -11,3 +11,6 @@ results/
 result.json
 benchmark_results.json
 *.log
+
+models/
+*.gguf
